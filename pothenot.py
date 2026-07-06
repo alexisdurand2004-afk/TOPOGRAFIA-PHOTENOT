@@ -2,10 +2,10 @@ import streamlit as st
 import math
 
 # --- CONFIGURACIÓN DE LA PÁGINA ---
-st.set_page_config(page_title="Calculadora Pothenot", page_icon="🛰️", layout="centered")
+st.set_page_config(page_title="Calculadora Pothenot", layout="centered")
 
 # --- ESTILOS VISUALES ---
-st.title("🛰️ Calculadora Topográfica: Método Pothenot")
+st.title("Calculadora Topográfica: Método Pothenot")
 st.markdown("Calcula las coordenadas de tu estación (P) a partir de tres puntos conocidos (A, B, C) y los ángulos observados.")
 
 # --- FUNCIONES MATEMÁTICAS ---
@@ -57,7 +57,7 @@ with col4:
     b_s = st.number_input("Segundos β", value=40.0, step=0.1, max_value=59.99)
 
 # --- BOTÓN DE CÁLCULO ---
-if st.button("🚀 Calcular Coordenadas de P", type="primary"):
+if st.button("Calcular Coordenadas de P", type="primary"):
     
     # --- PROCESAMIENTO MATEMÁTICO ---
     try:
@@ -111,13 +111,13 @@ if st.button("🚀 Calcular Coordenadas de P", type="primary"):
 
         # --- MOSTRAR RESULTADOS ---
         st.divider()
-        st.header("📊 Resultados del Levantamiento")
+        st.header("Resultados del Levantamiento")
         
         if error_cierre < 0.005:
-            st.success("✅ Cierre Matemático Perfecto (Error < 5mm)")
+            st.success("Cierre Matemático Perfecto (Error < 5mm)")
             
             # Tarjeta de coordenadas destacada
-            st.info(f"**COORDENADAS DE LA ESTACIÓN (P):**\n\n**➤ ESTE (X):** `{XP_A:.3f}`\n\n**➤ NORTE (Y):** `{YP_A:.3f}`")
+            st.info(f"**COORDENADAS DE LA ESTACIÓN (P):**\n\n**ESTE (X):** `{XP_A:.3f}`\n\n**NORTE (Y):** `{YP_A:.3f}`")
             
             # Datos adicionales desplegables
             with st.expander("Ver desglose analítico"):
@@ -126,7 +126,7 @@ if st.button("🚀 Calcular Coordenadas de P", type="primary"):
                 st.write(f"- **Distancia a P desde A:** {AP:.3f} m")
                 st.write(f"- **Distancia a P desde C:** {CP:.3f} m")
         else:
-            st.error(f"⚠️ **Atención:** Hay una discrepancia de {error_cierre:.4f}m en la comprobación matemática. Revisa los datos ingresados.")
+            st.error(f"Atención: Hay una discrepancia de {error_cierre:.4f}m en la comprobación matemática. Revisa los datos ingresados.")
 
     except Exception as e:
         st.error(f"Ocurrió un error en el cálculo. Verifica los datos. Detalles: {e}")
